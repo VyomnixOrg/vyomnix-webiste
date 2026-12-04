@@ -137,11 +137,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+97714545678"
+                  href={`tel:${CONTACT_INFO.phone.replace(/\s/g, "")}`}
                   className="flex items-center gap-2.5 text-sm text-white/60 transition-colors hover:text-primary"
                 >
                   <Phone className="size-4 shrink-0 text-primary/80" />
-                  +977 1 4545678
+                  {CONTACT_INFO.phone}
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-sm text-white/60">

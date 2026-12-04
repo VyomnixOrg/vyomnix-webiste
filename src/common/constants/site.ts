@@ -28,13 +28,18 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/vyomnix",
+    href: "https://www.instagram.com/vyomnixinnovations/",
     icon: "instagram",
   },
   {
     label: "Facebook",
-    href: "https://facebook.com/vyomnix",
+    href: "https://www.facebook.com/profile.php?id=61596203432197",
     icon: "facebook",
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@vyomnixinnovations",
+    icon: "tiktok",
   },
 ];
 
@@ -50,6 +55,6 @@ export const SERVICE_LINKS: NavItem[] = [
 export const CONTACT_INFO = {
   email: "hello@vyomnix.com",
   support: "support@vyomnix.com",
-  phone: "+977 XXX XXXXXXX",
+  phone: "+977 9744462930",
   address: "Kathmandu, Bagmati Province, Nepal",
 } as const;

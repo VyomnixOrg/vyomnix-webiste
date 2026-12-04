@@ -46,15 +46,15 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="relative z-50 flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-accent"
+            className="relative z-50 flex items-center gap-2 font-heading text-xl leading-none font-bold tracking-tight text-accent"
             aria-label={`${SITE_NAME} - Home`}
           >
             <Image
               src={logoIcon}
               alt=""
-              width={24}
-              height={24}
-              className="size-6 object-contain transition-transform duration-500 hover:rotate-180"
+              width={45}
+              height={32}
+              className="h-8 w-auto shrink-0 object-contain transition-transform duration-500 hover:rotate-180"
               aria-hidden="true"
             />
             <span>{SITE_NAME}</span>

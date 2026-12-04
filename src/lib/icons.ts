@@ -38,6 +38,7 @@ import {
   Instagram,
   Facebook,
 } from "lucide-react";
+import { TikTokIcon } from "@/common/components/ui/tiktok-icon";
 
 const ICON_REGISTRY: Record<string, React.ElementType> = {
   code: Code,
@@ -78,6 +79,7 @@ const ICON_REGISTRY: Record<string, React.ElementType> = {
   twitter: Twitter,
   instagram: Instagram,
   facebook: Facebook,
+  tiktok: TikTokIcon,
 };
 
 export function getIcon(key: string): React.ElementType | undefined {

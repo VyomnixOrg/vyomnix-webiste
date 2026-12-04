@@ -12,7 +12,7 @@ import { CONTACT_INFO } from "@/common/constants/site";
 
 const CONTACT_DETAILS = [
   { icon: Mail, label: "Email", value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
-  { icon: Phone, label: "Phone", value: "+977 1 4545678", href: "tel:+97714545678" },
+  { icon: Phone, label: "Phone", value: CONTACT_INFO.phone, href: `tel:${CONTACT_INFO.phone.replace(/\s/g, "")}` },
   { icon: MapPin, label: "Office", value: CONTACT_INFO.address, href: null },
   { icon: Calendar, label: "Schedule a Meeting", value: "Book a call with our team", href: "#" },
 ] as const;
