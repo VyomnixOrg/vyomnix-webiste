@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import logoIcon from "@/app/icon.png";
 import { Menu, X, Mail, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "@/common/components/motion";
 import { Container } from "@/common/components/ui/container";
@@ -47,22 +49,14 @@ export function Header() {
             className="relative z-50 flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-accent"
             aria-label={`${SITE_NAME} - Home`}
           >
-            <svg
-              className="size-6 text-primary transition-transform duration-500 hover:rotate-180"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+            <Image
+              src={logoIcon}
+              alt=""
+              width={24}
+              height={24}
+              className="size-6 object-contain transition-transform duration-500 hover:rotate-180"
               aria-hidden="true"
-            >
-              <rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="2" />
-              <rect x="15" y="3" width="6" height="6" rx="1.5" fill="currentColor" stroke="currentColor" strokeWidth="2" />
-              <rect x="15" y="15" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="2" />
-              <rect x="3" y="15" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="2" />
-              <path d="M9 6H15" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-              <path d="M6 9V15" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-              <path d="M18 9V15" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-              <path d="M9 18H15" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-            </svg>
+            />
             <span>{SITE_NAME}</span>
           </Link>
 
