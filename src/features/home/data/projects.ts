@@ -50,6 +50,19 @@ export const PROJECTS: Project[] = [
     linkLabel: "Visit website",
   },
   {
+    id: "gadibazar",
+    name: "GadiBazar",
+    category: "Vehicle marketplace",
+    description:
+      "A vehicle marketplace connecting vehicle discovery, listings, verification, auctions, and exchange enquiries in one platform.",
+    tags: ["Web app", "Vehicle marketplace"],
+    preview: "website",
+    image: "/projects/gadibazar.webp",
+    imageAlt: "GadiBazar vehicle marketplace interface from a local application preview",
+    href: "https://gadibazar.vyomnix.com",
+    linkLabel: "Visit website",
+  },
+  {
     id: "ghosttag",
     name: "GhostTag",
     category: "Social mobile app",
