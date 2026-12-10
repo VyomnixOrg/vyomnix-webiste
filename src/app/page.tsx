@@ -2,6 +2,7 @@ import {
   HeroSection,
   AboutSection,
   ServicesSection,
+  ProjectsSection,
   WhyChooseSection,
   ProcessSection,
   CtaSection,
@@ -17,6 +18,7 @@ export default async function HomePage() {
       <HeroSection content={hero} />
       <AboutSection content={about} />
       <ServicesSection />
+      <ProjectsSection />
       <WhyChooseSection />
       <ProcessSection />
       <CtaSection content={cta} />

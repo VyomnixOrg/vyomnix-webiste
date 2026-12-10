@@ -19,7 +19,7 @@ import { getIcon } from "@/lib/icons";
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isScrolled = useScrolled(10);
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const scrollTo = useScrollTo();
 
   useBodyScrollLock(isMenuOpen && !isDesktop);
@@ -61,7 +61,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden items-center gap-1 md:flex" role="list">
+          <ul className="hidden items-center gap-1 lg:flex" role="list">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <button
@@ -76,7 +76,7 @@ export function Header() {
           </ul>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex">
+          <div className="hidden lg:flex">
             <Button size="sm" type="button" onClick={() => handleNavClick("contact")}>
               Get in Touch
             </Button>
@@ -84,7 +84,7 @@ export function Header() {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="relative z-50 flex items-center justify-center rounded-md p-2 text-accent transition-colors hover:bg-muted md:hidden"
+            className="relative z-50 flex items-center justify-center rounded-md p-2 text-accent transition-colors hover:bg-muted lg:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
@@ -106,10 +106,10 @@ export function Header() {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-40 flex flex-col bg-background/98 p-6 pt-24 backdrop-blur-md md:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background/98 p-6 pt-24 backdrop-blur-md lg:hidden"
           >
             {/* Nav Links */}
-            <div className="flex flex-col gap-5 px-4">
+            <div className="flex shrink-0 flex-col gap-4 px-4">
               {NAV_ITEMS.map((item, index) => (
                 <motion.div
                   key={item.href}
@@ -151,10 +151,10 @@ export function Header() {
             </div>
 
             {/* Divider */}
-            <div className="my-8 h-px w-full bg-border" />
+            <div className="my-6 h-px w-full shrink-0 bg-border" />
 
             {/* Bottom Contact Details */}
-            <div className="mt-auto px-4 pb-8 space-y-6">
+            <div className="mt-auto shrink-0 px-4 pb-8 space-y-6">
               <div className="space-y-3">
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
