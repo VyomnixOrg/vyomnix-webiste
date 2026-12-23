@@ -11,7 +11,7 @@ export function useScrollTo() {
     const smoother = ScrollSmoother.get();
 
     if (smoother) {
-      smoother.scrollTo(`#${sectionId}`, true, "top 72px");
+      smoother.scrollTo(`#${sectionId}`, true, "top 96px");
       return;
     }
 

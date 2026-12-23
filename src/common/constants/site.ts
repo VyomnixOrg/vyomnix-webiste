@@ -59,3 +59,12 @@ export const CONTACT_INFO = {
   phone: "+977 9744462929 9744462930",
   address: "Bhaktapur, Bagmati Province, Nepal",
 } as const;
+
+// Keep the configured mobile numbers separate when constructing dial links.
+export const CONTACT_PHONES = CONTACT_INFO.phone
+  .replace(/^\+977\s*/, "")
+  .split(/\s+/)
+  .map((number) => ({
+    label: `+977 ${number}`,
+    href: `tel:+977${number}`,
+  }));

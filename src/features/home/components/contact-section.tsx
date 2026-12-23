@@ -1,20 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, MapPin, Calendar, Send, Loader2, Check } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Calendar,
+  Send,
+  Loader2,
+  Check,
+} from "lucide-react";
 import { motion, AnimatePresence } from "@/common/components/motion";
 import { Container } from "@/common/components/ui/container";
 import { SectionHeading } from "@/common/components/ui/section-heading";
 import { Button } from "@/common/components/ui/button";
 import { FormField, FormTextarea } from "@/common/components/ui/form-field";
 import { ScrollReveal } from "@/common/components/motion";
-import { CONTACT_INFO } from "@/common/constants/site";
+import { CONTACT_INFO, CONTACT_PHONES } from "@/common/constants/site";
 
 const CONTACT_DETAILS = [
-  { icon: Mail, label: "Email", value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
-  { icon: Phone, label: "Phone", value: CONTACT_INFO.phone, href: `tel:${CONTACT_INFO.phone.replace(/\s/g, "")}` },
+  {
+    icon: Mail,
+    label: "Email",
+    value: CONTACT_INFO.email,
+    href: `mailto:${CONTACT_INFO.email}`,
+  },
+  ...CONTACT_PHONES.map((phone, index) => ({
+    icon: Phone,
+    label: index === 0 ? "Phone" : "Alternate phone",
+    value: phone.label,
+    href: phone.href,
+  })),
   { icon: MapPin, label: "Office", value: CONTACT_INFO.address, href: null },
-  { icon: Calendar, label: "Schedule a Meeting", value: "Book a call with our team", href: "#" },
+  {
+    icon: Calendar,
+    label: "Schedule a Meeting",
+    value: "Book a call with our team",
+    href: "#",
+  },
 ] as const;
 
 const NEXT_STEPS = [
@@ -26,13 +49,19 @@ const NEXT_STEPS = [
 
 export function ContactSection() {
   const [formValues, setFormValues] = useState({
-    name: "", email: "", company: "", subject: "", message: "",
+    name: "",
+    email: "",
+    company: "",
+    subject: "",
+    message: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormValues((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
@@ -40,8 +69,12 @@ export function ContactSection() {
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    if (!formValues.name.trim() || formValues.name.trim().length < 2) newErrors.name = "Name is required";
-    if (!formValues.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formValues.email.trim()))
+    if (!formValues.name.trim() || formValues.name.trim().length < 2)
+      newErrors.name = "Name is required";
+    if (
+      !formValues.email.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formValues.email.trim())
+    )
       newErrors.email = "Valid email is required";
     if (!formValues.subject.trim() || formValues.subject.trim().length < 3)
       newErrors.subject = "Subject is required";
@@ -58,12 +91,22 @@ export function ContactSection() {
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-      setFormValues({ name: "", email: "", company: "", subject: "", message: "" });
+      setFormValues({
+        name: "",
+        email: "",
+        company: "",
+        subject: "",
+        message: "",
+      });
     }, 1200);
   };
 
   return (
-    <section id="contact" className="bg-background py-20 md:py-28" aria-label="Contact Us">
+    <section
+      id="contact"
+      className="section-pad bg-background"
+      aria-label="Contact Us"
+    >
       <Container>
         <SectionHeading
           label="Contact"
@@ -89,12 +132,18 @@ export function ContactSection() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                         {detail.label}
                       </p>
-                      <p className="mt-0.5 text-sm font-medium text-accent">{detail.value}</p>
+                      <p className="mt-0.5 text-sm font-medium text-accent">
+                        {detail.value}
+                      </p>
                     </div>
                   </div>
                 );
                 return detail.href ? (
-                  <a key={detail.label} href={detail.href} className="block group">
+                  <a
+                    key={detail.label}
+                    href={detail.href}
+                    className="block group"
+                  >
                     {content}
                   </a>
                 ) : (
@@ -105,7 +154,9 @@ export function ContactSection() {
 
             {/* What Happens Next */}
             <div className="mt-10 rounded-xl border border-border bg-muted/30 p-6 md:p-8">
-              <h3 className="text-sm font-bold text-accent">What Happens Next?</h3>
+              <h3 className="text-sm font-bold text-accent">
+                What Happens Next?
+              </h3>
               <ol className="mt-5 space-y-3 md:space-y-0">
                 {NEXT_STEPS.map((step, idx) => (
                   <li key={step} className="flex items-start gap-3">
@@ -117,7 +168,9 @@ export function ContactSection() {
                         <span className="mt-2 hidden h-6 w-0.5 bg-border md:block" />
                       )}
                     </div>
-                    <span className="pt-1.5 text-sm text-muted-foreground">{step}</span>
+                    <span className="pt-1.5 text-sm text-muted-foreground">
+                      {step}
+                    </span>
                   </li>
                 ))}
               </ol>
@@ -140,7 +193,12 @@ export function ContactSection() {
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      transition={{ type: "spring", stiffness: 250, damping: 22, delay: 0.1 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 250,
+                        damping: 22,
+                        delay: 0.1,
+                      }}
                       className="flex size-16 items-center justify-center rounded-full bg-secondary text-primary shadow-sm"
                     >
                       <Check className="size-8" />
@@ -159,7 +217,8 @@ export function ContactSection() {
                       transition={{ delay: 0.4 }}
                       className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground"
                     >
-                      Our team will contact you within one business day to discuss your project and requirements.
+                      Our team will contact you within one business day to
+                      discuss your project and requirements.
                     </motion.p>
                     <motion.button
                       initial={{ opacity: 0 }}
