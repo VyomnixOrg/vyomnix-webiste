@@ -1,3 +1,5 @@
+import type { ProjectScreenshot } from "@/common/components/ui/project-gallery";
+
 export interface Project {
   id: string;
   name: string;
@@ -5,6 +7,7 @@ export interface Project {
   description: string;
   tags: string[];
   preview: "trailmaker" | "website" | "mobile" | "workshop" | "vinyas";
+  screenshots?: ProjectScreenshot[];
   image?: string;
   imageAlt?: string;
   href?: string;
@@ -22,6 +25,15 @@ export const PROJECTS: Project[] = [
     preview: "trailmaker",
     href: "https://www.trailmakerchadanichowk.com.np/",
     linkLabel: "Visit website",
+    screenshots: [
+      {
+        src: "/projects/trailmaker-web.png",
+        alt: "Trailmaker Consultancy website presenting study abroad guidance and the student journey",
+        width: 1888,
+        height: 904,
+        kind: "web",
+      },
+    ],
   },
   {
     id: "standard-interior",
@@ -32,7 +44,8 @@ export const PROJECTS: Project[] = [
     tags: ["Website", "Design studio"],
     preview: "website",
     image: "/projects/standard-interior.webp",
-    imageAlt: "Standard Interior website showcasing the studio’s interior design work",
+    imageAlt:
+      "Standard Interior website showcasing the studio’s interior design work",
     href: "https://standardinterior.com.np",
     linkLabel: "Visit website",
   },
@@ -45,7 +58,8 @@ export const PROJECTS: Project[] = [
     tags: ["Website", "Education"],
     preview: "website",
     image: "/projects/nipponbashi.webp",
-    imageAlt: "NipponBashi website presenting Japanese language courses and pathways",
+    imageAlt:
+      "NipponBashi website presenting Japanese language courses and pathways",
     href: "https://nipponbashi.com.np",
     linkLabel: "Visit website",
   },
@@ -58,7 +72,8 @@ export const PROJECTS: Project[] = [
     tags: ["Web app", "Vehicle marketplace"],
     preview: "website",
     image: "/projects/gadibazar.webp",
-    imageAlt: "GadiBazar vehicle marketplace interface from a local application preview",
+    imageAlt:
+      "GadiBazar vehicle marketplace interface from a local application preview",
     href: "https://gadibazar.vyomnix.com",
     linkLabel: "Visit website",
   },
@@ -70,10 +85,31 @@ export const PROJECTS: Project[] = [
       "A social app built around temporary rooms and real-time conversations, with a deliberately small public identity.",
     tags: ["Mobile app", "Real-time chat"],
     preview: "mobile",
-    image: "/projects/ghosttag.webp",
-    imageAlt: "GhostTag room creation and joining interface shown in a browser preview",
     href: "https://play.google.com/store/apps/details?id=com.ghosttag&hl=en-US",
     linkLabel: "View on Google Play",
+    screenshots: [
+      {
+        src: "/projects/ghosttag-join.jpeg",
+        alt: "GhostTag mobile join-room screen",
+        width: 738,
+        height: 1600,
+        kind: "mobile",
+      },
+      {
+        src: "/projects/ghosttag-rooms.jpeg",
+        alt: "GhostTag mobile list of current rooms and sharing controls",
+        width: 738,
+        height: 1600,
+        kind: "mobile",
+      },
+      {
+        src: "/projects/ghosttag-chat.jpeg",
+        alt: "GhostTag mobile room conversation and message composer",
+        width: 720,
+        height: 1600,
+        kind: "mobile",
+      },
+    ],
   },
   {
     id: "pocket-workshop",
@@ -81,10 +117,29 @@ export const PROJECTS: Project[] = [
     category: "Puzzle game",
     description:
       "A portrait puzzle game where players route materials, repair everyday objects, and restore a town one workshop at a time.",
-    tags: ["Game development", "Android"],
+    tags: ["Game development", "Android", "Live on Google Play"],
     preview: "workshop",
     image: "/projects/pocket-puzzle.webp",
-    imageAlt: "Pocket Workshop gameplay with coloured material routes and processing stations",
+    imageAlt:
+      "Pocket Workshop gameplay with coloured material routes and processing stations",
+    screenshots: [
+      {
+        src: "/projects/pocket-workshop-town.png",
+        alt: "Pocket Workshop town progression and repair menu in a desktop test build",
+        width: 510,
+        height: 1015,
+        kind: "mobile",
+      },
+      {
+        src: "/projects/pocket-workshop-decorate.png",
+        alt: "Pocket Workshop town decoration collection in a desktop test build",
+        width: 511,
+        height: 1020,
+        kind: "mobile",
+      },
+    ],
+    href: "https://play.google.com/store/apps/details?id=com.pocketworkshop.game",
+    linkLabel: "Get it on Google Play",
   },
   {
     id: "vinyas",
@@ -96,5 +151,35 @@ export const PROJECTS: Project[] = [
     preview: "vinyas",
     href: "https://vinyas.vyomnix.com",
     linkLabel: "Explore Vinyas",
+    screenshots: [
+      {
+        src: "/projects/vinyas-web.png",
+        alt: "Vinyas web CMS overview with content models, enquiries, and publishing tools",
+        width: 1887,
+        height: 948,
+        kind: "web",
+      },
+      {
+        src: "/projects/vinyas-home.png",
+        alt: "Vinyas mobile home with website preview, content statistics, and quick actions",
+        width: 343,
+        height: 720,
+        kind: "mobile",
+      },
+      {
+        src: "/projects/vinyas-content.png",
+        alt: "Vinyas mobile content studio listing website content models",
+        width: 343,
+        height: 718,
+        kind: "mobile",
+      },
+      {
+        src: "/projects/vinyas-notices.png",
+        alt: "Vinyas mobile notices with draft and published announcements",
+        width: 340,
+        height: 715,
+        kind: "mobile",
+      },
+    ],
   },
 ];
