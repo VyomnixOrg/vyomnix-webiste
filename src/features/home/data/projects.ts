@@ -27,10 +27,10 @@ export const PROJECTS: Project[] = [
     linkLabel: "Visit website",
     screenshots: [
       {
-        src: "/projects/trailmaker-web.png",
-        alt: "Trailmaker Consultancy website presenting study abroad guidance and the student journey",
-        width: 1888,
-        height: 904,
+        src: "/projects/trailmaker-live.png",
+        alt: "Trailmaker Consultancy live education consultancy website",
+        width: 1440,
+        height: 1000,
         kind: "web",
       },
     ],
@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
       "A website showcasing interior and exterior services, project photography, and company information in a clear, responsive layout.",
     tags: ["Website", "Design studio"],
     preview: "website",
-    image: "/projects/standard-interior.webp",
+    image: "/projects/standard-interior-live.png",
     imageAlt:
       "Standard Interior website showcasing the studio’s interior design work",
     href: "https://standardinterior.com.np",
@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
       "An institute website bringing Japanese language courses, study pathways, and focused enquiry flows together for prospective students.",
     tags: ["Website", "Education"],
     preview: "website",
-    image: "/projects/nipponbashi.webp",
+    image: "/projects/nipponbashi-live.png",
     imageAlt:
       "NipponBashi website presenting Japanese language courses and pathways",
     href: "https://nipponbashi.com.np",
@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
       "A vehicle marketplace connecting vehicle discovery, listings, verification, auctions, and exchange enquiries in one platform.",
     tags: ["Web app", "Vehicle marketplace"],
     preview: "website",
-    image: "/projects/gadibazar.webp",
+    image: "/projects/gadibazar-live.png",
     imageAlt:
       "GadiBazar vehicle marketplace interface from a local application preview",
     href: "https://gadibazar.vyomnix.com",
@@ -124,6 +124,13 @@ export const PROJECTS: Project[] = [
       "Pocket Workshop gameplay with coloured material routes and processing stations",
     screenshots: [
       {
+        src: "/projects/pocket-workshop-gameplay.png",
+        alt: "Pocket Workshop Garden gate puzzle with material routes and processing stations",
+        width: 432,
+        height: 901,
+        kind: "mobile",
+      },
+      {
         src: "/projects/pocket-workshop-town.png",
         alt: "Pocket Workshop town progression and repair menu in a desktop test build",
         width: 510,
@@ -152,6 +159,13 @@ export const PROJECTS: Project[] = [
     href: "https://vinyas.vyomnix.com",
     linkLabel: "Explore Vinyas",
     screenshots: [
+      {
+        src: "/projects/vinyas-live.png",
+        alt: "Vinyas live CMS website and publishing platform",
+        width: 1440,
+        height: 1000,
+        kind: "web",
+      },
       {
         src: "/projects/vinyas-web.png",
         alt: "Vinyas web CMS overview with content models, enquiries, and publishing tools",
