@@ -40,7 +40,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-label="Our Projects"
-      className="bg-muted/60 py-20 md:py-28"
+      className="section-pad bg-muted/60"
     >
       <Container>
         <SectionHeading
@@ -52,9 +52,9 @@ export function ProjectsSection() {
         <div className="grid gap-6 sm:grid-cols-2">
           {PROJECTS.map((project) => (
             <ScrollReveal key={project.id} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm transition-shadow hover:shadow-md">
+              <article className="project-surface group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-background transition-shadow hover:shadow-md">
                 <ProjectPreview project={project} />
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-7 md:p-8">
                   <p className="text-sm font-medium text-primary">
                     {project.category}
                   </p>

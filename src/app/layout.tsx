@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
-import { Sora, Inter } from "next/font/google";
+import { Manrope, DM_Sans } from "next/font/google";
 import { Header } from "@/common/components/layout/header";
 import { Footer } from "@/common/components/layout/footer";
 import { SmoothScroll } from "@/lib/smooth-scroll";
-import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, SITE_URL } from "@/common/constants/site";
+import {
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_DESCRIPTION,
+  SITE_URL,
+} from "@/common/constants/site";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -50,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${dmSans.variable}`}>
       <body className="antialiased">
         {/* Skip to content link for accessibility */}
         <a

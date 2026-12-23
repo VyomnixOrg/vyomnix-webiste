@@ -8,7 +8,13 @@ import { Menu, X, Mail, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "@/common/components/motion";
 import { Container } from "@/common/components/ui/container";
 import { Button } from "@/common/components/ui/button";
-import { NAV_ITEMS, SITE_NAME, CONTACT_INFO, SOCIAL_LINKS } from "@/common/constants/site";
+import {
+  NAV_ITEMS,
+  SITE_NAME,
+  CONTACT_INFO,
+  CONTACT_PHONES,
+  SOCIAL_LINKS,
+} from "@/common/constants/site";
 import { useScrolled } from "@/common/hooks/use-scrolled";
 import { useBodyScrollLock } from "@/common/hooks/use-body-scroll-lock";
 import { useMediaQuery } from "@/common/hooks/use-media-query";
@@ -32,29 +38,29 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 right-0 left-0 z-50 transition-all duration-300",
+        "site-header fixed top-0 right-0 left-0 z-50 transition-all duration-300",
         isScrolled
           ? "border-b border-border bg-background/95 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+          : "border-b border-transparent bg-white/95"
       )}
     >
       <Container>
         <nav
-          className="flex h-16 items-center justify-between md:h-18"
+          className="site-nav flex items-center justify-between"
           aria-label="Main navigation"
         >
           {/* Logo */}
           <Link
             href="/"
-            className="relative z-50 flex items-center gap-2 font-heading text-xl leading-none font-bold tracking-tight text-accent"
+            className="brand-lockup relative z-50"
             aria-label={`${SITE_NAME} - Home`}
           >
             <Image
               src={logoIcon}
               alt=""
-              width={45}
-              height={32}
-              className="h-8 w-auto shrink-0 object-contain transition-transform duration-500 hover:rotate-180"
+              width={48}
+              height={48}
+              className="brand-symbol"
               aria-hidden="true"
             />
             <span>{SITE_NAME}</span>
@@ -77,7 +83,11 @@ export function Header() {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex">
-            <Button size="sm" type="button" onClick={() => handleNavClick("contact")}>
+            <Button
+              size="sm"
+              type="button"
+              onClick={() => handleNavClick("contact")}
+            >
               Get in Touch
             </Button>
           </div>
@@ -163,13 +173,16 @@ export function Header() {
                   <Mail className="size-4 text-primary" />
                   {CONTACT_INFO.email}
                 </a>
-                <a
-                  href={`tel:${CONTACT_INFO.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-accent"
-                >
-                  <Phone className="size-4 text-primary" />
-                  {CONTACT_INFO.phone}
-                </a>
+                {CONTACT_PHONES.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-accent"
+                  >
+                    <Phone className="size-4 text-primary" />
+                    {phone.label}
+                  </a>
+                ))}
               </div>
 
               {/* Social Links */}

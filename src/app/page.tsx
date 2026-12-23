@@ -16,9 +16,9 @@ export default async function HomePage() {
   return (
     <>
       <HeroSection content={hero} />
-      <AboutSection content={about} />
-      <ServicesSection />
       <ProjectsSection />
+      <ServicesSection />
+      <AboutSection content={about} />
       <WhyChooseSection />
       <ProcessSection />
       <CtaSection content={cta} />

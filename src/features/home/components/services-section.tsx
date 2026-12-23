@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { ChevronRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { motion, AnimatePresence } from "@/common/components/motion";
 import { Container } from "@/common/components/ui/container";
 import { SectionHeading } from "@/common/components/ui/section-heading";
@@ -12,7 +12,13 @@ import { SERVICES } from "@/features/home/data/services";
 import { viewportConfig } from "@/lib/animations";
 import { cn } from "@/common/utils";
 
-const DELIVERY_PHASES = ["Discovery", "Design", "Development", "Deployment", "Support"];
+const DELIVERY_PHASES = [
+  "Discovery",
+  "Design",
+  "Development",
+  "Deployment",
+  "Support",
+];
 
 export function ServicesSection() {
   const [activeCategory, setActiveCategory] = useState(0);
@@ -39,7 +45,11 @@ export function ServicesSection() {
   const category = SERVICES[activeCategory];
 
   return (
-    <section id="services" className="bg-background py-20 md:py-28" aria-label="Our Services">
+    <section
+      id="services"
+      className="section-pad bg-background"
+      aria-label="Our Services"
+    >
       <Container>
         <SectionHeading
           label="Services"
@@ -56,7 +66,9 @@ export function ServicesSection() {
         ref={pillsRef}
         className={cn(
           "border-y border-border transition-all duration-300",
-          isSticky ? "sticky top-16 md:top-18 z-30 bg-background/95 backdrop-blur-md shadow-sm" : "bg-muted/30"
+          isSticky
+            ? "sticky top-18 md:top-20 z-30 bg-background/95 backdrop-blur-md shadow-sm"
+            : "bg-muted/30"
         )}
       >
         <Container>
@@ -93,7 +105,7 @@ export function ServicesSection() {
             <div className="group relative overflow-hidden rounded-xl border border-border bg-secondary/45 p-8 shadow-sm transition-all hover:shadow-md md:p-10">
               <div className="grid gap-8 md:grid-cols-2 md:gap-12">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-primary">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-primary">
                     Featured Service
                   </span>
                   <h3 className="mt-2 text-2xl font-bold tracking-tight text-accent md:text-3xl">
@@ -109,13 +121,15 @@ export function ServicesSection() {
                     className="mt-5 bg-white"
                     onClick={() => scrollTo("contact")}
                   >
-                    Learn More
-                    <ChevronRight className="ml-0.5 size-3.5" />
+                    Discuss this service
                   </Button>
                 </div>
-                  <div className="flex items-center justify-center">
+                <div className="flex items-center justify-center">
                   <div className="flex size-32 items-center justify-center rounded-2xl bg-primary/5 text-primary md:size-40">
-                    <DynamicIcon name={category.featured.visual} className="size-14 md:size-20" />
+                    <DynamicIcon
+                      name={category.featured.visual}
+                      className="size-14 md:size-20"
+                    />
                   </div>
                 </div>
               </div>
@@ -129,19 +143,28 @@ export function ServicesSection() {
                     key={item.title}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.05 * idx, ease: [0.25, 0.1, 0.25, 1] }}
-                    className="group/card flex flex-col rounded-2xl border border-border bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
+                    transition={{
+                      duration: 0.4,
+                      delay: 0.05 * idx,
+                      ease: [0.25, 0.1, 0.25, 1],
+                    }}
+                    className="group/card flex flex-col rounded-xl border border-border bg-white p-7 transition-all duration-200 hover:border-primary/30 hover:shadow-sm"
                   >
                     <div className="mb-4 flex size-10 items-center justify-center rounded-lg bg-secondary text-primary transition-colors group-hover/card:bg-primary group-hover/card:text-white">
                       <DynamicIcon name={item.icon} className="size-5" />
                     </div>
-                    <h4 className="text-base font-semibold text-accent">{item.title}</h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground flex-1">
+                    <h4 className="text-base font-semibold text-accent">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-muted-foreground flex-1">
                       {item.description}
                     </p>
                     <ul className="mt-4 space-y-1.5" role="list">
                       {item.features.map((f) => (
-                        <li key={f} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <li
+                          key={f}
+                          className="flex items-center gap-1.5 text-sm text-muted-foreground"
+                        >
                           <Check className="size-3 text-primary shrink-0" />
                           {f}
                         </li>
@@ -163,11 +186,16 @@ export function ServicesSection() {
         >
           <div className="grid grid-cols-2 gap-px bg-border md:grid-cols-5">
             {DELIVERY_PHASES.map((phase) => (
-              <div key={phase} className="flex flex-col items-center gap-2 bg-white px-4 py-6 text-center">
+              <div
+                key={phase}
+                className="flex flex-col items-center gap-2 bg-white px-4 py-6 text-center"
+              >
                 <div className="flex size-8 items-center justify-center rounded-full bg-secondary text-primary">
                   <Check className="size-4" />
                 </div>
-                <span className="text-xs font-semibold text-accent">{phase}</span>
+                <span className="text-xs font-semibold text-accent">
+                  {phase}
+                </span>
                 <span className="text-[10px] text-muted-foreground leading-tight">
                   End-to-end delivery
                 </span>

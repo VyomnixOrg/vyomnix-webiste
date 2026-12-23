@@ -1,7 +1,8 @@
 "use client";
-
 import Link from "next/link";
-import { Globe, Mail, Phone, MapPin } from "lucide-react";
+import Image from "next/image";
+import logoIcon from "@/app/icon.png";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { Container } from "@/common/components/ui/container";
 import { useScrollTo } from "@/common/hooks/use-scroll-to";
 import { getIcon } from "@/lib/icons";
@@ -12,56 +13,36 @@ import {
   NAV_ITEMS,
   SOCIAL_LINKS,
   CONTACT_INFO,
+  CONTACT_PHONES,
   SERVICE_LINKS,
 } from "@/common/constants/site";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
   const scrollTo = useScrollTo();
-
   return (
-    <footer className="border-t border-white/10 bg-accent text-white" role="contentinfo">
-      <Container className="py-16 md:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand Column */}
-          <div className="lg:col-span-1">
+    <footer className="site-footer" role="contentinfo">
+      <Container>
+        <div className="footer-grid">
+          <div className="footer-brand">
             <Link
               href="/"
-              className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-white hover:text-primary transition-colors"
+              className="brand-lockup"
+              aria-label={SITE_NAME + " home"}
             >
-              <svg
-                className="size-6 text-primary"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="2" />
-                <rect x="15" y="3" width="6" height="6" rx="1.5" fill="currentColor" stroke="currentColor" strokeWidth="2" />
-                <rect x="15" y="15" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="2" />
-                <rect x="3" y="15" width="6" height="6" rx="1.5" stroke="currentColor" strokeWidth="2" />
-                <path d="M9 6H15" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-                <path d="M6 9V15" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-                <path d="M18 9V15" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-                <path d="M9 18H15" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2" />
-              </svg>
+              <Image
+                src={logoIcon}
+                alt=""
+                width={56}
+                height={56}
+                className="brand-symbol"
+              />
               <span>{SITE_NAME}</span>
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-white/60">
-              {SITE_TAGLINE}
-            </p>
-            <a
-              href={SITE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-primary"
-            >
-              <Globe className="size-3.5" />
-              <span>www.vyomnix.com</span>
+            <p>{SITE_TAGLINE}</p>
+            <a href={SITE_URL} target="_blank" rel="noopener noreferrer">
+              https://vyomnix.com
             </a>
-
-            {/* Social Links */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="footer-socials">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = getIcon(social.icon);
                 return (
@@ -71,110 +52,72 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="flex size-9 items-center justify-center rounded-lg bg-white/5 text-white/60 transition-all hover:bg-primary hover:text-white"
                   >
-                    {Icon && <Icon className="size-4" />}
+                    {Icon && (
+                      <Icon width={18} height={18} strokeWidth={1.6} aria-hidden="true" />
+                    )}
                   </a>
                 );
               })}
             </div>
           </div>
-
-          {/* Navigation Column */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-white/40">
-              Navigation
-            </h3>
-            <ul className="space-y-2.5" role="list">
+            <h3>Explore</h3>
+            <ul>
               {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(item.id)}
-                    className="text-sm text-white/60 transition-colors hover:text-primary"
-                  >
+                <li key={item.id}>
+                  <button type="button" onClick={() => scrollTo(item.id)}>
                     {item.label}
                   </button>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Services Column */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-white/40">
-              Services
-            </h3>
-            <ul className="space-y-2.5" role="list">
+            <h3>What we do</h3>
+            <ul>
               {SERVICE_LINKS.map((item) => (
                 <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(item.id)}
-                    className="text-sm text-white/60 transition-colors hover:text-primary"
-                  >
+                  <button type="button" onClick={() => scrollTo(item.id)}>
                     {item.label}
                   </button>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Contact Column */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-white/40">
-              Contact
-            </h3>
-            <ul className="space-y-3" role="list">
+            <h3>Start a conversation</h3>
+            <ul className="footer-contact">
               <li>
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="flex items-center gap-2.5 text-sm text-white/60 transition-colors hover:text-primary"
-                >
-                  <Mail className="size-4 shrink-0 text-primary/80" />
+                <Mail size={17} aria-hidden="true" />
+                <a href={"mailto:" + CONTACT_INFO.email}>
                   {CONTACT_INFO.email}
                 </a>
               </li>
               <li>
-                <a
-                  href={`tel:${CONTACT_INFO.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-2.5 text-sm text-white/60 transition-colors hover:text-primary"
-                >
-                  <Phone className="size-4 shrink-0 text-primary/80" />
-                  {CONTACT_INFO.phone}
-                </a>
+                <Phone size={17} aria-hidden="true" />
+                <div className="footer-phone-numbers">
+                  {CONTACT_PHONES.map((phone) => (
+                    <a key={phone.href} href={phone.href}>
+                      {phone.label}
+                    </a>
+                  ))}
+                </div>
               </li>
-              <li className="flex items-start gap-2.5 text-sm text-white/60">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-primary/80" />
-                {CONTACT_INFO.address}
+              <li>
+                <MapPin size={17} aria-hidden="true" />
+                <span>{CONTACT_INFO.address}</span>
               </li>
             </ul>
           </div>
         </div>
-      </Container>
-
-      {/* Copyright Bar */}
-      <div className="border-t border-white/5">
-        <Container className="flex flex-col items-center justify-between gap-3 py-6 md:flex-row">
-          <p className="text-xs text-white/40">
-            © {currentYear} {SITE_NAME}. All rights reserved.
+        <div className="footer-bottom">
+          <p>
+            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <Link
-              href="#"
-              className="text-xs text-white/40 transition-colors hover:text-primary"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="#"
-              className="text-xs text-white/40 transition-colors hover:text-primary"
-            >
-              Terms of Service
-            </Link>
-          </div>
-        </Container>
-      </div>
+          <p>Thoughtfully built in Nepal.</p>
+        </div>
+      </Container>
     </footer>
   );
 }
