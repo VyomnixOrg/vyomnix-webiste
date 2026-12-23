@@ -55,26 +55,26 @@
   --primary: #2454e6;
   --primary-hover: #173bb3;
   --primary-foreground: #ffffff;
-  --secondary: #eff3fb;
-  --secondary-foreground: #0f172a;
-  --accent: #0a192d;
+  --secondary: #f3f3f5;
+  --secondary-foreground: #27272a;
+  --accent: #242428;
   --accent-foreground: #ffffff;
 
   /* Backgrounds */
   --background: #ffffff;
-  --foreground: #0a192d;
-  --muted: #f6f8fb;
-  --muted-foreground: #5b6779;
+  --foreground: #27272a;
+  --muted: #f7f7f8;
+  --muted-foreground: #62626b;
 
   /* Surfaces */
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #27272a;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #27272a;
 
   /* UI Chrome */
-  --border: #dfe5ed;
-  --input: #dfe5ed;
+  --border: #e1e1e6;
+  --input: #e1e1e6;
   --ring: #2454e6;
   --destructive: #ef4444;
 }
@@ -220,7 +220,7 @@ h4 {
   position: relative;
   padding-top: 80px;
   overflow: hidden;
-  background: linear-gradient(115deg, #fff 55%, #f5f7fc);
+  background: linear-gradient(115deg, #fff 55%, #f7f7f8);
 }
 .hero-layout {
   display: grid;
@@ -252,15 +252,15 @@ h4 {
   margin-top: 34px;
 }
 .hero-primary {
-  background: var(--accent);
-  box-shadow: 0 6px 14px #0a192d12;
+  background: var(--primary);
+  box-shadow: 0 6px 14px #18181b0d;
 }
 .hero-primary:hover {
-  background: var(--primary);
+  background: var(--primary-hover);
 }
 .quiet-link {
   padding: 10px 0;
-  border-bottom: 1px solid #b4bfd0;
+  border-bottom: 1px solid #bdbdc6;
   color: var(--accent);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -273,7 +273,7 @@ h4 {
 }
 .hero-location {
   margin-top: 30px;
-  color: #7a8495;
+  color: #75757e;
   font-size: 0.8125rem;
 }
 .hero-product-wrap {
@@ -281,23 +281,23 @@ h4 {
 }
 .hero-product {
   overflow: hidden;
-  border: 1px solid #152b47;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #0c1c33;
-  box-shadow: 0 30px 70px #1025411c;
+  background: #ffffff;
+  box-shadow: 0 24px 60px #18181b0d;
 }
 .hero-product-top {
   display: flex;
   justify-content: space-between;
   gap: 14px;
   padding: 20px 22px;
-  color: #c4cfdf;
+  color: var(--muted-foreground);
   font-size: 0.75rem;
 }
 .hero-product-image {
   margin-inline: 13px;
   overflow: hidden;
-  border: 1px solid #c1cddd40;
+  border: 1px solid var(--border);
   border-radius: 7px;
   background: #fff;
 }
@@ -315,7 +315,7 @@ h4 {
   padding: 22px;
 }
 .hero-product-caption .hero-product-name {
-  color: #fff;
+  color: var(--accent);
   font-family: var(--font-manrope), sans-serif;
   font-size: 1.45rem;
   letter-spacing: -0.04em;
@@ -323,24 +323,24 @@ h4 {
 }
 .hero-product-caption p + p {
   max-width: 235px;
-  color: #adbbcf;
+  color: var(--muted-foreground);
   font-size: 0.8125rem;
   line-height: 1.6;
   margin-top: 5px;
 }
 .hero-product-caption a {
-  color: #fff;
+  color: var(--accent);
   font-size: 0.8125rem;
-  border-bottom: 1px solid #566a87;
+  border-bottom: 1px solid #bdbdc6;
   padding-bottom: 5px;
 }
 .hero-product-caption a:hover {
-  color: #a7c3ff;
+  color: var(--primary);
 }
 .hero-product-note {
   margin-top: 17px;
   padding-left: 5px;
-  color: #788497;
+  color: #75757e;
   font-size: 0.75rem;
 }
 .capability-strip {
@@ -349,7 +349,7 @@ h4 {
   gap: 20px;
   padding-block: 26px;
   border-top: 1px solid var(--border);
-  color: #4c5a70;
+  color: #62626b;
   font-size: 0.875rem;
 }
 .capability-strip span:first-child {
@@ -394,7 +394,7 @@ h4 {
   margin: 22px auto 0;
 }
 .project-surface {
-  box-shadow: 0 2px 3px #10254104;
+  box-shadow: 0 2px 3px #18181b04;
 }
 .project-surface h3 {
   font-size: 1.45rem;
@@ -525,8 +525,8 @@ h4 {
 }
 .studio-cta {
   padding-block: clamp(70px, 8vw, 110px);
-  background: #0a192d;
-  color: #fff;
+  background: #f3f3f5;
+  color: var(--accent);
 }
 .studio-cta > div {
   display: grid;
@@ -535,28 +535,28 @@ h4 {
   gap: 100px;
 }
 .studio-cta .eyebrow {
-  color: #a3bfff;
+  color: var(--primary);
 }
 .studio-cta h2 {
-  color: #fff;
+  color: var(--accent);
   max-width: 640px;
 }
 .studio-cta > div > div:last-child > p {
-  color: #bdc9d9;
+  color: var(--muted-foreground);
   font-size: 1rem;
   line-height: 1.9;
   margin-bottom: 28px;
 }
 .studio-cta button {
-  background: #fff;
-  color: #0a192d;
+  background: var(--primary);
+  color: #fff;
 }
 .studio-cta button:hover {
-  background: #dce7ff;
+  background: var(--primary-hover);
 }
 .site-footer {
-  background: #071322;
-  color: #bdc8d8;
+  background: #f7f7f8;
+  color: var(--muted-foreground);
 }
 .footer-grid {
   display: grid;
@@ -565,7 +565,7 @@ h4 {
   padding-block: 80px 64px;
 }
 .footer-brand .brand-lockup {
-  color: #fff;
+  color: var(--accent);
 }
 .footer-brand .brand-symbol {
   width: 56px;
@@ -576,14 +576,14 @@ h4 {
   font-size: 0.9375rem;
   line-height: 1.8;
   margin: 22px 0 16px;
-  color: #9aabc2;
+  color: var(--muted-foreground);
 }
 .footer-brand > a:not(.brand-lockup) {
-  color: #c3cede;
+  color: var(--muted-foreground);
   font-size: 0.875rem;
 }
 .site-footer h3 {
-  color: #fff;
+  color: var(--accent);
   font-size: 0.875rem;
   letter-spacing: 0;
   font-weight: 550;
@@ -599,7 +599,7 @@ h4 {
 .site-footer li,
 .site-footer li button,
 .site-footer li a {
-  color: #adbbcf;
+  color: var(--muted-foreground);
   font-size: 0.875rem;
   line-height: 1.7;
 }
@@ -609,7 +609,7 @@ h4 {
 }
 .site-footer li a:hover,
 .site-footer li button:hover {
-  color: #fff;
+  color: var(--primary);
 }
 .footer-contact li {
   display: flex;
@@ -617,7 +617,7 @@ h4 {
   align-items: flex-start;
 }
 .footer-contact svg {
-  color: #7093c5;
+  color: #71717a;
   margin-top: 4px;
   flex-shrink: 0;
 }
@@ -633,14 +633,14 @@ h4 {
   height: 36px;
   align-items: center;
   justify-content: center;
-  border: 1px solid #29405d;
+  border: 1px solid #dedee4;
   border-radius: 8px;
-  color: #b9cbe5;
+  color: #62626b;
   transition: background 0.2s;
 }
 .footer-socials a:hover {
-  background: #18365c;
-  color: #fff;
+  background: #eeeef1;
+  color: var(--primary);
 }
 .footer-bottom {
   display: flex;
@@ -648,8 +648,8 @@ h4 {
   justify-content: space-between;
   gap: 12px;
   padding-block: 24px;
-  border-top: 1px solid #25344a;
-  color: #8c9db5;
+  border-top: 1px solid #dedee4;
+  color: #71717a;
   font-size: 0.8125rem;
 }
 @media (min-width: 1600px) {
